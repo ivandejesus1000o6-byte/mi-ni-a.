@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mi niña Elizabeth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --plum: #3f2338;
+    --plum-deep: #2a1727;
+    --blush: #f3d6ce;
+    --rose: #d98695;
+    --gold: #c9a66b;
+    --cream: #fdf6f0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    background: var(--plum-deep);
+    font-family: 'Nunito', sans-serif;
+  }
+
+  #stage {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(160deg, #2a1727 0%, #3f2338 45%, #5c3350 100%);
+    background-size: 200% 200%;
+    animation: driftBg 18s ease-in-out infinite;
+    overflow: hidden;
+  }
+
+  @keyframes driftBg {
+    0%   { background-position: 0% 0%; }
+    50%  { background-position: 100% 100%; }
+    100% { background-position: 0% 0%; }
+  }
+
+  /* floating petals */
+  .petal {
+    position: absolute;
+    top: -40px;
+    width: 14px;
+    height: 14px;
+    background: radial-gradient(circle at 30% 30%, var(--blush), var(--rose));
+    border-radius: 70% 30% 60% 40% / 60% 40% 60% 40%;
+    opacity: 0.75;
+    pointer-events: none;
+    animation-name: fall, sway;
+    animation-timing-function: linear, ease-in-out;
+    animation-iteration-count: infinite, infinite;
+  }
+
+  @keyframes fall {
+    to { transform: translateY(110vh); }
+  }
+  @keyframes sway {
+    0%, 100% { margin-left: 0px; }
+    50% { margin-left: 40px; }
+  }
+
+  /* slides */
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8vw;
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+    transition: opacity 1.4s ease, transform 1.4s ease;
+    pointer-events: none;
+  }
+
+  .slide.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .slide h1, .slide p {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--cream);
+    font-weight: 500;
+    line-height: 1.35;
+    text-shadow: 0 2px 24px rgba(0,0,0,0.35);
+  }
+
+  .slide .eyebrow {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.4rem;
+    font-weight: 600;
+    opacity: 0.9;
+  }
+
+  .slide h1 { font-size: clamp(2rem, 7vw, 3.6rem); }
+  .slide p { font-size: clamp(1.1rem, 4vw, 1.6rem); max-width: 640px; margin: 0 auto; }
+
+  .name-glow {
+    color: var(--rose);
+    font-style: italic;
+  }
+
+  /* final slide */
+  #slide-final .question {
+    font-size: clamp(1.9rem, 6.5vw, 3.2rem);
+    margin-bottom: 2.6rem;
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 1.6rem;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    position: relative;
+    min-height: 70px;
+  }
+
+  button {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    padding: 0.95rem 2.4rem;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  #btn-yes {
+    background: linear-gradient(135deg, var(--rose), var(--gold));
+    color: var(--plum-deep);
+    box-shadow: 0 8px 30px rgba(217,134,149,0.45);
+  }
+  #btn-yes:hover { transform: scale(1.06); }
+
+  #btn-no {
+    background: transparent;
+    color: var(--cream);
+    border: 1.5px solid rgba(253,246,240,0.5);
+    position: relative;
+  }
+
+  /* progress dots */
+  #dots {
+    position: absolute;
+    bottom: 26px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 5;
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(253,246,240,0.3);
+    transition: background 0.4s ease, transform 0.4s ease;
+  }
+  .dot.active {
+    background: var(--gold);
+    transform: scale(1.3);
+  }
+
+  /* start overlay */
+  #start-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--plum-deep);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.6rem;
+    z-index: 20;
+    transition: opacity 0.9s ease;
+  }
+  #start-overlay p {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--cream);
+    font-size: 1.3rem;
+    letter-spacing: 0.04em;
+  }
+  #start-btn {
+    background: linear-gradient(135deg, var(--rose), var(--gold));
+    color: var(--plum-deep);
+    padding: 1rem 2.6rem;
+    border-radius: 999px;
+    border: none;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(217,134,149,0.45);
+  }
+
+  /* celebration */
+  #celebration {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8vw;
+    z-index: 10;
+    background: radial-gradient(circle at 50% 40%, #5c3350 0%, #2a1727 80%);
+  }
+  #celebration h1 {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--cream);
+    font-size: clamp(2.2rem, 8vw, 4rem);
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<div id="stage">
+  <div id="petal-field"></div>
+
+  <div id="start-overlay">
+    <p>te quiero mi niña</p>
+    <button id="start-btn">Reproducir ▷</button>
+  </div>
+
+  <div class="slide" id="slide-1">
+    <div>
+      <div class="eyebrow">Hace un tiempo</div>
+      <h1>Una notificación de Instagram<br>cambió mis días.</h1>
+    </div>
+  </div>
+
+  <div class="slide" id="slide-2">
+    <div>
+      <div class="eyebrow">Entonces</div>
+      <p>No sabía que un simple mensaje<br>podía convertirse en algo tan bonito.</p>
+    </div>
+  </div>
+
+  <div class="slide" id="slide-3">
+    <div>
+      <div class="eyebrow">Ahora</div>
+      <h1><span class="name-glow">eres mi niña</span>,<br>eres es persona que me hace sonreir y sentir amado</h1>
+    </div>
+  </div>
+
+  <div class="slide" id="slide-4">
+    <div>
+      <div class="eyebrow">Cada día</div>
+      <p>Cada conversación contigo<br>se convirtió en mi momento favorito del día.</p>
+    </div>
+  </div>
+
+  <div class="slide" id="slide-5">
+    <div>
+      <div class="eyebrow">Por eso</div>
+      <p>Ya no quiero guardarme<br>lo que siento por ti.</p>
+    </div>
+  </div>
+
+  <div class="slide" id="slide-final">
+    <div>
+      <h1 class="question"><span class="name-glow">amor </span>,<br>¿quieres ser mi novia?</h1>
+      <div class="btn-row">
+        <button id="btn-yes">Sí, quiero 💛</button>
+        <button id="btn-no">No</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="celebration">
+    <h1>Gracias por decir que sí 💛</h1>
+  </div>
+
+  <div id="dots"></div>
+</div>
+
+<script>
+  const slideIds = ['slide-1','slide-2','slide-3','slide-4','slide-5','slide-final'];
+  const durations = [3600, 3600, 3600, 3600, 3400, null]; // null = stays until interaction
+  let current = -1;
+  let timer = null;
+
+  // build dots
+  const dotsEl = document.getElementById('dots');
+  slideIds.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot';
+    dotsEl.appendChild(d);
+  });
+  const dots = dotsEl.querySelectorAll('.dot');
+
+  function showSlide(i) {
+    slideIds.forEach((id, idx) => {
+      document.getElementById(id).classList.toggle('active', idx === i);
+      dots[idx].classList.toggle('active', idx === i);
+    });
+    current = i;
+    if (durations[i]) {
+      clearTimeout(timer);
+      timer = setTimeout(() => showSlide(i + 1), durations[i]);
+    }
+  }
+
+  // petals
+  const petalField = document.getElementById('petal-field');
+  function spawnPetal() {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    const left = Math.random() * 100;
+    const fallDur = 9 + Math.random() * 8;
+    const swayDur = 3 + Math.random() * 3;
+    const size = 8 + Math.random() * 10;
+    p.style.left = left + 'vw';
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.animationDuration = fallDur + 's, ' + swayDur + 's';
+    petalField.appendChild(p);
+    setTimeout(() => p.remove(), fallDur * 1000 + 500);
+  }
+  let petalInterval = null;
+
+  // start
+  document.getElementById('start-btn').addEventListener('click', () => {
+    document.getElementById('start-overlay').style.opacity = '0';
+    setTimeout(() => { document.getElementById('start-overlay').style.display = 'none'; }, 900);
+    petalInterval = setInterval(spawnPetal, 650);
+    showSlide(0);
+  });
+
+  // no button dodge
+  const btnNo = document.getElementById('btn-no');
+  const btnRow = document.querySelector('.btn-row');
+  function dodge() {
+    const rowRect = btnRow.getBoundingClientRect();
+    const maxX = Math.max(rowRect.width - 100, 40);
+    const maxY = 30;
+    const x = (Math.random() - 0.5) * maxX;
+    const y = (Math.random() - 0.5) * maxY;
+    btnNo.style.transform = `translate(${x}px, ${y}px)`;
+  }
+  btnNo.addEventListener('mouseenter', dodge);
+  btnNo.addEventListener('touchstart', (e) => { e.preventDefault(); dodge(); }, { passive: false });
+
+  // yes button
+  document.getElementById('btn-yes').addEventListener('click', () => {
+    clearInterval(petalInterval);
+    document.getElementById('slide-final').classList.remove('active');
+    document.getElementById('dots').style.display = 'none';
+    document.getElementById('celebration').style.display = 'flex';
+    // extra petal burst
+    let bursts = 0;
+    const burst = setInterval(() => {
+      spawnPetal(); spawnPetal();
+      bursts++;
+      if (bursts > 25) clearInterval(burst);
+    }, 120);
+  });
+</script>
+
+</body>
+</html>
